@@ -1,0 +1,63 @@
+# Training Configuration for COCO Image Classification
+# This file contains all hyperparameters and settings for training
+
+# Model configuration
+model:
+  name: "resnet18"  # Options: resnet18, resnet50, efficientnet_b0, efficientnet_b3, densenet121
+  pretrained: true  # Use pretrained weights
+
+# Data configuration
+data:
+  data_dir: "data/coco_classification"  # Path to processed dataset
+  batch_size: 32
+  num_workers: 4  # Number of data loading workers
+  image_size: 224  # Input image size
+  augmentation: true  # Enable data augmentation
+
+# Training configuration
+training:
+  epochs: 50
+  seed: 42  # Random seed for reproducibility
+  
+  # Optimizer settings
+  optimizer:
+    name: "adam"  # Options: adam, adamw, sgd
+    lr: 0.001  # Learning rate
+    weight_decay: 1e-4
+    momentum: 0.9  # For SGD only
+  
+  # Learning rate scheduler
+  scheduler:
+    name: "cosine"  # Options: step, cosine, null
+    step_size: 10  # For step scheduler
+    gamma: 0.1  # For step scheduler
+    T_max: 50  # For cosine scheduler
+  
+  # Loss function
+  criterion: "crossentropy"  # Options: crossentropy, focal
+  
+  # Checkpoint settings
+  checkpoint_dir: "checkpoints"
+  save_frequency: 5  # Save checkpoint every N epochs
+  
+  # Early stopping
+  early_stopping:
+    enabled: true
+    patience: 10  # Stop if no improvement for N epochs
+    min_delta: 0.001  # Minimum change to qualify as improvement
+  
+  # Weights & Biases logging (optional)
+  use_wandb: false  # Set to true if you have WANDB_API_KEY
+  wandb_project: "coco-classification"
+
+# Device configuration (auto-detected)
+device:
+  # Device will be auto-detected: mps (Apple Silicon), cuda, or cpu
+  # You can override by setting: "mps", "cuda", or "cpu"
+  auto_detect: true
+
+# Logging configuration
+logging:
+  log_level: "INFO"
+  log_file: "logs/training.log"
+  console_output: true

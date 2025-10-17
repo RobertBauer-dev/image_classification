@@ -1,0 +1,89 @@
+# Model-specific configurations for different architectures
+
+# ResNet18 configuration
+resnet18:
+  input_size: 224
+  pretrained_weights: "ResNet18_Weights.IMAGENET1K_V1"
+  recommended_batch_size: 32
+  memory_usage: "low"
+  inference_speed: "fast"
+
+# ResNet50 configuration
+resnet50:
+  input_size: 224
+  pretrained_weights: "ResNet50_Weights.IMAGENET1K_V2"
+  recommended_batch_size: 16
+  memory_usage: "medium"
+  inference_speed: "medium"
+
+# EfficientNet-B0 configuration
+efficientnet_b0:
+  input_size: 224
+  pretrained_weights: "EfficientNet_B0_Weights.IMAGENET1K_V1"
+  recommended_batch_size: 32
+  memory_usage: "low"
+  inference_speed: "fast"
+
+# EfficientNet-B3 configuration
+efficientnet_b3:
+  input_size: 300
+  pretrained_weights: "EfficientNet_B3_Weights.IMAGENET1K_V1"
+  recommended_batch_size: 16
+  memory_usage: "medium"
+  inference_speed: "medium"
+
+# DenseNet121 configuration
+densenet121:
+  input_size: 224
+  pretrained_weights: "DenseNet121_Weights.IMAGENET1K_V1"
+  recommended_batch_size: 16
+  memory_usage: "medium"
+  inference_speed: "medium"
+
+# Training hyperparameters for different models
+training_configs:
+  resnet18:
+    optimizer:
+      name: "adam"
+      lr: 0.001
+      weight_decay: 1e-4
+    scheduler:
+      name: "cosine"
+      T_max: 50
+  
+  resnet50:
+    optimizer:
+      name: "adamw"
+      lr: 0.0005
+      weight_decay: 1e-4
+    scheduler:
+      name: "cosine"
+      T_max: 50
+  
+  efficientnet_b0:
+    optimizer:
+      name: "adamw"
+      lr: 0.001
+      weight_decay: 1e-4
+    scheduler:
+      name: "cosine"
+      T_max: 50
+  
+  efficientnet_b3:
+    optimizer:
+      name: "adamw"
+      lr: 0.0005
+      weight_decay: 1e-4
+    scheduler:
+      name: "cosine"
+      T_max: 50
+  
+  densenet121:
+    optimizer:
+      name: "adam"
+      lr: 0.001
+      weight_decay: 1e-4
+    scheduler:
+      name: "step"
+      step_size: 15
+      gamma: 0.1

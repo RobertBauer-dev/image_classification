@@ -1,0 +1,38 @@
+# Core ML and Deep Learning
+torch>=2.0.0
+torchvision>=0.15.0
+torchaudio>=2.0.0
+
+# Data Processing and Analysis
+numpy>=1.21.0
+pandas>=1.3.0
+Pillow>=8.3.0
+opencv-python>=4.5.0
+
+# Machine Learning Utilities
+scikit-learn>=1.0.0
+tqdm>=4.62.0
+
+# Visualization
+matplotlib>=3.5.0
+seaborn>=0.11.0
+plotly>=5.0.0
+
+# Web Application
+streamlit>=1.25.0
+
+# Configuration and Utilities
+PyYAML>=6.0
+requests>=2.25.0
+
+# Optional: Weights & Biases for experiment tracking
+# wandb>=0.13.0
+
+# Development and Testing (optional)
+# pytest>=6.0.0
+# black>=21.0.0
+# flake8>=3.9.0
+# jupyter>=1.0.0
+
+# For Apple Silicon optimization (optional)
+# torch-audio  # Uncomment if using audio features

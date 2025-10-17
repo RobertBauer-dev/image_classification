@@ -1,0 +1,102 @@
+# Data processing and augmentation configurations
+
+# Dataset configuration
+dataset:
+  name: "coco_classification"
+  data_dir: "data/coco_classification"
+  train_split: 0.7
+  val_split: 0.2
+  test_split: 0.1
+  random_seed: 42
+
+# Image preprocessing
+preprocessing:
+  image_size: 224
+  normalization:
+    mean: [0.485, 0.456, 0.406]  # ImageNet normalization
+    std: [0.229, 0.224, 0.225]
+  
+  # Resize strategies
+  resize_method: "bilinear"  # Options: bilinear, nearest, bicubic
+  crop_method: "center"  # Options: center, random
+
+# Data augmentation (training only)
+augmentation:
+  enabled: true
+  
+  # Geometric transformations
+  geometric:
+    random_crop:
+      enabled: true
+      padding: 32  # Padding before random crop
+      fill: 0  # Fill value for padding
+    
+    random_horizontal_flip:
+      enabled: true
+      probability: 0.5
+    
+    random_rotation:
+      enabled: true
+      degrees: 15
+      fill: 0
+    
+    random_affine:
+      enabled: true
+      translate: [0.1, 0.1]  # Fraction of image size
+      scale: [0.9, 1.1]  # Scale range
+      shear: 0  # Shear angle in degrees
+  
+  # Color transformations
+  color:
+    color_jitter:
+      enabled: true
+      brightness: 0.2
+      contrast: 0.2
+      saturation: 0.2
+      hue: 0.1
+    
+    random_grayscale:
+      enabled: false
+      probability: 0.1
+  
+  # Advanced augmentations (optional)
+  advanced:
+    mixup:
+      enabled: false
+      alpha: 0.2
+    
+    cutmix:
+      enabled: false
+      alpha: 1.0
+    
+    random_erasing:
+      enabled: false
+      probability: 0.5
+      scale: [0.02, 0.33]
+      ratio: [0.3, 3.3]
+
+# Data loading
+data_loading:
+  batch_size: 32
+  num_workers: 4
+  pin_memory: true
+  shuffle_train: true
+  shuffle_val: false
+  shuffle_test: false
+  drop_last_train: true
+  drop_last_val: false
+  drop_last_test: false
+
+# Class balancing (optional)
+class_balancing:
+  enabled: false
+  method: "oversample"  # Options: oversample, undersample, focal_loss
+  max_samples_per_class: null  # null for no limit
+  min_samples_per_class: 10
+
+# Dataset statistics (will be calculated automatically)
+statistics:
+  calculate_mean_std: true
+  calculate_class_distribution: true
+  save_statistics: true
+  statistics_file: "data/dataset_statistics.json"
